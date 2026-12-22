@@ -38,6 +38,46 @@ Keep the general GbCL protocol distinct from project-specific AI guidance. `AGEN
 
 Keep the GbCL protocol article distinct from broader proposed studies on scientific reproducibility and automated verification. Mention companion work only where it clarifies boundaries or future application; do not make this article depend on unevaluated later studies.
 
+## Planned repository structure
+
+This repository combines the authoritative GbCL protocol with the research project and Springer LNCS article about that protocol. Use the following structure as the project grows:
+
+```text
+.
+├── docs/                       # Research plans and reading guidance
+├── research/                   # Objectives, questions, methodology, evaluation plan, limitations
+├── literature/
+│   ├── literature-review.md   # Tracked synthesis
+│   ├── references.bib         # Tracked bibliography
+│   ├── notes/                 # Tracked source notes
+│   └── papers/                # Ignored downloaded publications
+├── specification/             # Research-specific requirements and conceptual model
+├── evaluation/
+│   ├── criteria.md
+│   ├── procedures/
+│   ├── cases/
+│   ├── evidence/
+│   └── results/
+├── manuscript/
+│   ├── main.tex               # Springer LNCS manuscript entry point
+│   ├── sections/              # Section-level LaTeX sources
+│   ├── figures/               # Tracked manuscript inputs
+│   ├── tables/                # Tracked manuscript inputs
+│   ├── latexmkrc              # Reproducible build configuration
+│   ├── Makefile               # Documented build entry points
+│   ├── vendor/                # Ignored local template files unless redistribution is permitted
+│   └── build/                 # Ignored generated PDF and temporary LaTeX files
+├── scripts/                    # Research, validation, and build-support scripts
+├── tests/                      # Protocol and tooling tests
+└── artifacts/                  # Deliberately preserved research artifacts, not routine build output
+```
+
+Do not create empty directories or placeholder `.gitkeep` files. Create a planned directory only when adding its first meaningful file. Directory names in `.gitignore` may exist before the corresponding directory is created.
+
+Keep downloaded cited publications under `literature/papers/`; track bibliographic metadata, review text, and source notes instead of downloaded PDFs. Build the manuscript into `manuscript/build/` so generated PDFs and temporary LaTeX files remain untracked. Preserve a submission or archival PDF only through a later explicit project decision; routine article PDFs are build outputs.
+
+Before committing Springer LNCS class, bibliography-style, or template files, verify that their redistribution terms permit it. Otherwise keep local copies under the ignored `manuscript/vendor/` directory and record the required template source and version in tracked documentation.
+
 ## Required GbCL workflow
 
 For each completed file-changing activity:
@@ -83,6 +123,7 @@ Read-only investigation does not require a commit unless it produces a durable p
 - Do not mix unrelated cleanup, formatting, generated outputs, or research changes into the active change.
 - Preserve user work and unrelated changes. Never stash, reset, restore, clean, delete, overwrite, or capture external work unless the applicable protocol and explicit authorization allow it.
 - Exclude secrets, credentials, sensitive personal identifiers, and unnecessary confidential information from ledger records and commit subjects.
+- Do not commit downloaded literature, routine LaTeX build output, or locally supplied template files covered by `.gitignore`.
 
 ## Validation expectations
 

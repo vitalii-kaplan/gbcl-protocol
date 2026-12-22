@@ -79,6 +79,40 @@
         "The new guidance describes the present protocol and proposed research; it does not report completed comparative evaluation or independently verified benefits.",
         "No external literature or linked web resource was re-verified during this documentation change."
       ]
+    },
+    {
+      "id": "2026-12-22-define-article-repository-structure",
+      "change_uid": "1797950156",
+      "date": "2026-12-22",
+      "actor": "OpenAI Codex",
+      "message": "Define article repository structure",
+      "activity": "Recorded the planned combined protocol, research, literature, evaluation, and Springer LNCS manuscript structure and added repository ignore rules without creating empty directories.",
+      "reviewed": [
+        "AGENTS.md, GbCL.md, the complete history-log.json, and the clean repository state",
+        "The repository-organisation proposal in docs/GbCL_Article_1_Research_Plan.md",
+        "The requested Springer LNCS manuscript, downloaded-literature, and LaTeX build-output boundaries"
+      ],
+      "changes": [
+        "Added a planned repository structure to AGENTS.md covering research design, literature, specification, evaluation, manuscript, scripts, tests, and preserved artifacts.",
+        "Specified that planned directories are created only with their first meaningful file and that empty directories or placeholder .gitkeep files are not used.",
+        "Created .gitignore rules for downloaded cited publications, locally held Springer template files, the LaTeX build directory, generated article PDFs, common LaTeX temporary files, and macOS metadata.",
+        "Kept PDF manuscript inputs under manuscript/figures trackable while ignoring routine manuscript PDFs at the manuscript root and inside the build directory."
+      ],
+      "key_findings": [
+        "The repository will combine the authoritative GbCL protocol and its Springer LNCS research article while keeping their artifact roles distinct.",
+        "Bibliographic metadata, literature synthesis, and source notes are tracked; downloaded publication PDFs are local inputs and remain untracked."
+      ],
+      "validation": [
+        "Inspected the complete AGENTS.md structure diff for consistency with the approved plan.",
+        "Used git check-ignore to confirm that downloaded papers, local template files, manuscript-root PDFs, build output, and LaTeX auxiliary files are ignored.",
+        "Confirmed that a PDF under manuscript/figures is not ignored and therefore can remain a tracked manuscript input.",
+        "Confirmed that no planned empty directory was created.",
+        "Parsed the updated history-log.json successfully with jq, confirmed that the new UID is unique and unused in retained Git history, and confirmed that git diff --check reported no whitespace errors."
+      ],
+      "limitations": [
+        "The directories and LaTeX build files remain planned and will be created only when meaningful content is added.",
+        "Springer LNCS template redistribution terms were not reviewed in this change; local template files remain ignored unless permission is established."
+      ]
     }
   ]
 }

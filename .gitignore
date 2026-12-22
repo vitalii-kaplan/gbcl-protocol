@@ -1,0 +1,25 @@
+# Downloaded cited publications
+/literature/papers/
+
+# Local Springer LNCS template files when redistribution is not permitted
+/manuscript/vendor/
+
+# LaTeX build directory and generated article PDFs
+/manuscript/build/
+/manuscript/*.pdf
+
+# LaTeX temporary files created outside the configured build directory
+/manuscript/**/*.aux
+/manuscript/**/*.bbl
+/manuscript/**/*.bcf
+/manuscript/**/*.blg
+/manuscript/**/*.fdb_latexmk
+/manuscript/**/*.fls
+/manuscript/**/*.log
+/manuscript/**/*.out
+/manuscript/**/*.run.xml
+/manuscript/**/*.synctex.gz
+/manuscript/**/*.toc
+
+# Local operating-system metadata
+.DS_Store
