@@ -45,6 +45,40 @@
         "This initialization does not retrospectively describe or validate work in the two earlier commits.",
         "No release tag was available in the repository state reviewed, so the exact pre-initialization source commit is recorded as the protocol revision."
       ]
+    },
+    {
+      "id": "2026-12-22-add-project-guidance",
+      "change_uid": "1797948740",
+      "date": "2026-12-22",
+      "actor": "OpenAI Codex",
+      "message": "Add project guidance",
+      "activity": "Added audience-specific repository guidance for human readers and AI participants while preserving the distinction between the GbCL protocol and its research evaluation.",
+      "reviewed": [
+        "GbCL.md, GbCL-External-Changes.md, ADOPTION.md, and the initialized history-log.json",
+        "docs/GbCL_Article_1_Research_Plan.md and docs/GbCL_Research_Reading_Guide.md",
+        "The original AI_Assisted_Research_Three_Study_Roadmap.md as supplementary historical planning context",
+        "The repository license files, Git state, and complete documentation diff"
+      ],
+      "changes": [
+        "Created README.md as the GitHub-facing introduction to GbCL, including its motivation, linked ledger and commit model, adoption path, intended benefits, research status, limitations, repository map, origin, and licensing.",
+        "Created AGENTS.md with project-specific source precedence, the required GbCL workflow, REPOSITORY_LOCKDOWN handling, research claim discipline, editing boundaries, validation expectations, and external-action limits.",
+        "Kept AGENTS.md explicitly outside the mandatory GbCL protocol and treated the current research plan as authoritative over broader historical study concepts."
+      ],
+      "key_findings": [
+        "The current protocol specifies one ledger record and one corresponding commit for each completed logical change; broader task mappings proposed in the older roadmap are not normative for this repository.",
+        "Self-application can demonstrate feasibility but does not establish comparative effectiveness, correctness, completeness, or scientific validity."
+      ],
+      "validation": [
+        "Confirmed that every relative Markdown link introduced in README.md resolves to an existing repository path.",
+        "Inspected the complete README.md and AGENTS.md diffs for consistency with the normative protocol and primary research plan.",
+        "Parsed the updated history-log.json successfully with jq and confirmed that no duplicate change UID exists in the ledger.",
+        "Confirmed that change UID 1797948740 was unused in the retained Git history before commit creation.",
+        "Confirmed that git diff --check reported no whitespace errors after the documentation and ledger updates."
+      ],
+      "limitations": [
+        "The new guidance describes the present protocol and proposed research; it does not report completed comparative evaluation or independently verified benefits.",
+        "No external literature or linked web resource was re-verified during this documentation change."
+      ]
     }
   ]
 }
