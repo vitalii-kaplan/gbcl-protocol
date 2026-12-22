@@ -6,8 +6,8 @@ representations of a completed project change: a structured explanation of the
 activity and the authoritative tracked file change preserved by Git. The design
 requirements in this section translate that objective into properties against
 which the protocol can be examined. They were derived from the practical
-problem addressed by GbCL, the current protocol design, and the constraints of
-ordinary Git repositories. They are stated before the main evaluation so that
+problem addressed by GbCL and the constraints of ordinary Git repositories.
+They are stated before the main evaluation so that
 the criteria are not selected retrospectively to match favourable observations.
 
 The requirements do not all have the same evidential status. Some define
@@ -23,7 +23,7 @@ performed correctly, or that the resulting artifact is valid.
 Information needed to continue or interpret recorded work should survive the
 end of an individual conversation or tool session. The intended benefit is
 continuity across sessions and participants without depending exclusively on a
-particular chat history or model context window. In the current design,
+particular chat history or model context window. In the proposed protocol,
 \texttt{history-log.json} preserves activity descriptions, reviewed materials,
 material findings, validation results, and unresolved limitations in the
 project workspace. Other tracked project files may preserve requirements,
@@ -41,7 +41,7 @@ relevant information is findable, current, and interpretable.
 Each recorded logical change should be distinguishable within the applicable
 project and retained history. Distinct identity enables lookup, cross-reference,
 and automated association without relying on an ambiguous natural-language
-description alone. The current convention combines a stable project identifier,
+description alone. The proposed convention combines a stable project identifier,
 a change UID represented as whole POSIX seconds, and a concise message. The UID
 and message are stored in the ledger record and repeated in the commit subject.
 
@@ -57,7 +57,7 @@ identifier does not prove that all material activities were recorded.
 A ledger record should be associable with the Git commit that contains the
 material change described by that record. This association is the central
 design objective of GbCL: the ledger supplies semantic context, while Git
-supplies the authoritative tracked diff. The current protocol uses the shared
+supplies the authoritative tracked diff. The proposed protocol uses the shared
 project ID, change UID, and exact short message as an association key. It also
 requires the new ledger record and the related tracked files to be committed
 together.
@@ -89,7 +89,7 @@ or unavailable history remain outside the guarantee.
 Records and their links should be processable without requiring a tool to infer
 all structure from unrestricted prose. Machine readability supports format
 checks, association of records and commits, detection of duplicate identifiers,
-and later conformance tooling. The current implementation uses JSON for the
+and later conformance tooling. The proposed protocol uses JSON for the
 ledger, named record fields, string-valued change UIDs, and a regular commit
 subject form:
 
@@ -101,7 +101,7 @@ Basic conformance can therefore be assessed through JSON parsing, required-field
 checks, identifier and subject parsing, and exact comparison of the shared
 message. Projects may retain extension fields and omit inapplicable optional
 fields, which reduces uniformity. A future schema may strengthen
-interoperability, but the present requirement should be evaluated against the
+interoperability, but this requirement should be evaluated against the
 documented protocol rather than capabilities of tools that have only been
 proposed.
 
@@ -139,7 +139,7 @@ immutable or externally authenticated history.
 \paragraph{DR8: Platform independence.}
 The protocol should not require a particular AI model, assistant, editor, or
 service provider. This reduces lock-in and allows humans, AI assistants, and
-mixed teams to use the same recorded representation. The current design is
+mixed teams to use the same recorded representation. The proposed protocol is
 expressed through repository files, JSON, and Git conventions. AI-specific
 instruction files may support an individual project, but they are not mandatory
 parts of GbCL.
@@ -168,7 +168,7 @@ establish authorship or substantive correctness.
 
 \paragraph{DR10: Low adoption cost.}
 Adoption should not require infrastructure disproportionate to the value of the
-recorded history. The present approach uses ordinary files and Git, can be
+recorded history. The proposed approach uses ordinary files and Git, can be
 initialized by copying a small starter set, and remains usable without a
 dedicated database or validation service. This is an intended advantage rather
 than a property established by the file count alone.
@@ -187,7 +187,7 @@ The record should state which checks were actually completed, their reported
 outcomes, and the limitations that affect interpretation. This prevents an
 intended test plan from being presented as an executed check and helps later
 participants decide what evidence exists and what remains to be done. In the
-current ledger convention, validation and limitations are separate fields;
+proposed ledger convention, validation and limitations are separate fields;
 reviewed material must likewise describe only what was actually examined.
 
 Evaluation can inspect whether records identify concrete checks and outcomes,

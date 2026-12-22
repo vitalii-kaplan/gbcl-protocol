@@ -152,6 +152,44 @@
         "The requirements are based on the current protocol and research plan; their literature-based justification and empirical evaluation remain future work.",
         "The Springer class and template files are supplied by the local TeX installation and are not committed to this repository."
       ]
+    },
+    {
+      "id": "2026-12-22-refine-requirements-and-record-context-discontinuity",
+      "change_uid": "1797969070",
+      "date": "2026-12-22",
+      "actor": "OpenAI Codex",
+      "message": "Refine requirements and record context discontinuity",
+      "activity": "Refined the Design Requirements manuscript wording and recorded the context-discontinuity signal as an exploratory research observation and future evaluation scenario.",
+      "reviewed": [
+        "The pending manuscript/sections/03-design-requirements.tex working-tree diff and its relationship to the previously committed Section 3 draft",
+        "The discussion distinguishing proposed protocol wording, work-in-progress edits, authorized commit checkpoints, unresolved changes, and context re-establishment",
+        "The current GbCL project guidance, complete ledger, repository state, compiled manuscript, and LaTeX build log",
+        "The complete research/observations/context-discontinuity-signal.md note"
+      ],
+      "changes": [
+        "Removed the unsupported reference to a current protocol design from the derivation of the manuscript requirements.",
+        "Replaced version-dependent references to the current design, implementation, protocol, approach, and ledger convention with proposed-protocol wording while retaining uses of current that describe actual workspace or information state.",
+        "Created research/observations/context-discontinuity-signal.md to define repository–context mismatch, context-discontinuity signal, and context re-establishment; relate them to GbCL and the article; and specify a possible controlled evaluation.",
+        "Separated the motivating self-observation and proposed benefit from empirical findings that have not yet been established."
+      ],
+      "key_findings": [
+        "A Git diff can preserve material edits after conversational context is lost without preserving enough semantic evidence to establish their ownership, purpose, approval, validation, or task relationship.",
+        "Unexplained dirty-tree changes are unresolved from a new participant's evidential perspective; they are not necessarily external or unrelated in fact.",
+        "Conservative detection and reporting of a repository–context mismatch may act as a context-discontinuity signal to the human participant, but its safety benefit and operational cost require evaluation."
+      ],
+      "validation": [
+        "Built the LNCS manuscript successfully with latexmk; the ignored output remains a five-page PDF.",
+        "Confirmed that Section 3 contains no remaining references to a current protocol, design, implementation, or convention; remaining uses of current concern actual artifacts, information currency, or workspace state.",
+        "Inspected the context-discontinuity note structure, scope, proposed evaluation conditions, evidence boundaries, and article mapping.",
+        "Confirmed that the LaTeX log contains no overfull boxes, underfull boxes, undefined references, or compilation errors; the previously reported non-fatal amsmath vec-accent warning remains.",
+        "Confirmed that the manuscript and research-note diffs contain no whitespace errors and that change UID 1797969070 was unused before ledger finalization.",
+        "Parsed the finalized history-log.json successfully with jq and confirmed that no duplicate change UID exists in the ledger."
+      ],
+      "limitations": [
+        "The context-discontinuity scenario has not been executed with an independent fresh session and does not yet establish a comparative benefit.",
+        "The work-in-progress and commit-authorization model used for this activity is an experimental workflow and has not yet been incorporated into the normative GbCL documents.",
+        "The UID was generated during authorized checkpoint preparation rather than before editing, as a deliberate test of the proposed workflow change."
+      ]
     }
   ]
 }
