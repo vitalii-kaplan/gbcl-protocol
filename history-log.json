@@ -1,20 +1,8 @@
 {
-  "template": {
-    "status": "UNINITIALIZED",
-    "instructions": "Read ADOPTION.md and initialize this ledger before the first GbCL commit.",
-    "remove_this_section_during_initialization": true,
-    "required_values": [
-      "project_id",
-      "project",
-      "purpose",
-      "gbcl.revision",
-      "gbcl.external_changes_policy"
-    ]
-  },
   "schema_version": "1.2",
-  "project_id": "REPLACE_WITH_PROJECT_ROOT_DIRECTORY_NAME",
-  "project": "REPLACE_WITH_PROJECT_NAME",
-  "purpose": "REPLACE_WITH_LEDGER_PURPOSE",
+  "project_id": "2026-12-GbCL-protocol",
+  "project": "Git-backed Change Ledger Protocol and Research",
+  "purpose": "Record the prospective development of the GbCL protocol, its research article, supporting evidence, and repository guidance.",
   "maintenance": {
     "read_at_start_of_future_work": true,
     "append_new_activity_records": true,
@@ -24,8 +12,39 @@
   },
   "gbcl": {
     "source": "https://github.com/vitalii-kaplan/git-backed-change-ledger",
-    "revision": "REPLACE_WITH_GBCL_RELEASE_TAG_OR_SOURCE_COMMIT",
+    "revision": "7e6ce88715cfc281b94285488a35f7bf784ca31e",
     "external_changes_policy": "REPOSITORY_LOCKDOWN"
   },
-  "records": []
+  "records": [
+    {
+      "id": "2026-12-22-initialize-gbcl",
+      "change_uid": "1797948691",
+      "date": "2026-12-22",
+      "actor": "OpenAI Codex",
+      "message": "Initialize GbCL",
+      "activity": "Initialized the repository's GbCL ledger for prospective protocol and research work.",
+      "reviewed": [
+        "ADOPTION.md, GbCL.md, GbCL-External-Changes.md, the uninitialized history-log.json template, the complete project Markdown documentation, and the repository state",
+        "The GbCL source state at commit 7e6ce88715cfc281b94285488a35f7bf784ca31e"
+      ],
+      "changes": [
+        "Replaced the ledger placeholders with the project identity, project purpose, and exact source revision.",
+        "Confirmed REPOSITORY_LOCKDOWN as the external-change policy and removed the initialization-only template object.",
+        "Added the first prospective GbCL activity record."
+      ],
+      "key_findings": [
+        "GbCL adoption begins prospectively with this record; the two earlier repository commits are outside the linked ledger history."
+      ],
+      "validation": [
+        "Parsed history-log.json successfully with jq.",
+        "Confirmed that the template object and all REPLACE_WITH_ placeholders were removed.",
+        "Confirmed that ADOPTION.md, GbCL.md, GbCL-External-Changes.md, and GbCL-LICENSE are present and that the protocol documents' relative links resolve.",
+        "Inspected the initialization diff and confirmed that git diff --check reported no whitespace errors."
+      ],
+      "limitations": [
+        "This initialization does not retrospectively describe or validate work in the two earlier commits.",
+        "No release tag was available in the repository state reviewed, so the exact pre-initialization source commit is recorded as the protocol revision."
+      ]
+    }
+  ]
 }
