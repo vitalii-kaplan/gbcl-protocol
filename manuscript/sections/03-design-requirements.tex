@@ -1,0 +1,217 @@
+\section{Design Requirements}
+\label{sec:design-requirements}
+
+The Git-backed Change Ledger (GbCL) is intended to connect two complementary
+representations of a completed project change: a structured explanation of the
+activity and the authoritative tracked file change preserved by Git. The design
+requirements in this section translate that objective into properties against
+which the protocol can be examined. They were derived from the practical
+problem addressed by GbCL, the current protocol design, and the constraints of
+ordinary Git repositories. They are stated before the main evaluation so that
+the criteria are not selected retrospectively to match favourable observations.
+
+The requirements do not all have the same evidential status. Some define
+structural invariants that can be checked from a ledger and Git history. Others,
+such as human readability and low adoption cost, are desired qualities that
+require empirical assessment. Conformance to a structural requirement does not
+establish that a ledger statement is accurate, that the recorded work was
+performed correctly, or that the resulting artifact is valid.
+
+\subsection{Persistent Context and Change Identity}
+
+\paragraph{DR1: Persistent project context.}
+Information needed to continue or interpret recorded work should survive the
+end of an individual conversation or tool session. The intended benefit is
+continuity across sessions and participants without depending exclusively on a
+particular chat history or model context window. In the current design,
+\texttt{history-log.json} preserves activity descriptions, reviewed materials,
+material findings, validation results, and unresolved limitations in the
+project workspace. Other tracked project files may preserve requirements,
+methods, decisions, and current artifacts. GbCL contributes a durable activity
+history, but it does not require every item of project knowledge to be copied
+into the ledger.
+
+This requirement should be assessed by determining whether a later participant
+can retrieve the recorded context from the repository and correctly identify
+the purpose, outcome, and known boundaries of selected changes. The mere
+presence of files is insufficient: the assessment must consider whether the
+relevant information is findable, current, and interpretable.
+
+\paragraph{DR2: Change identification.}
+Each recorded logical change should be distinguishable within the applicable
+project and retained history. Distinct identity enables lookup, cross-reference,
+and automated association without relying on an ambiguous natural-language
+description alone. The current convention combines a stable project identifier,
+a change UID represented as whole POSIX seconds, and a concise message. The UID
+and message are stored in the ledger record and repeated in the commit subject.
+
+Conformance can be checked by parsing the relevant records and commit subjects,
+testing the prescribed format, and searching for duplicate UIDs within the
+declared scope. This check must report its scope. Whole-second identifiers may
+collide during concurrent or distributed work, and the existence of a unique
+identifier does not prove that all material activities were recorded.
+
+\subsection{Traceability and Historical Reconstruction}
+
+\paragraph{DR3: Artifact traceability.}
+A ledger record should be associable with the Git commit that contains the
+material change described by that record. This association is the central
+design objective of GbCL: the ledger supplies semantic context, while Git
+supplies the authoritative tracked diff. The current protocol uses the shared
+project ID, change UID, and exact short message as an association key. It also
+requires the new ledger record and the related tracked files to be committed
+together.
+
+An evaluation can match ledger keys to commit subjects, verify that exactly one
+record was appended in the corresponding logical commit, inspect whether the
+ledger and described paths occur in the same commit, and identify missing or
+ambiguous matches. Successful matching establishes a syntactic and historical
+link. It does not prove that the narrative completely or accurately describes
+the diff.
+
+\paragraph{DR4: Historical reconstruction.}
+The method should permit recovery of previous committed project states. This
+property allows later inspection of the files that existed before and after a
+recorded change rather than limiting interpretation to the current workspace.
+GbCL relies on Git's commit graph and object history for reconstruction; the
+ledger is not a substitute version store.
+
+The requirement can be tested by selecting recorded changes, resolving their
+associated commits, and recovering the relevant parent and resulting states in
+an isolated worktree or equivalent read-only environment. Conclusions must be
+limited to committed tracked content. Untracked files, inaccessible external
+services, omitted intermediate actions, deleted remote resources, and rewritten
+or unavailable history remain outside the guarantee.
+
+\subsection{Machine and Human Interpretability}
+
+\paragraph{DR5: Machine readability.}
+Records and their links should be processable without requiring a tool to infer
+all structure from unrestricted prose. Machine readability supports format
+checks, association of records and commits, detection of duplicate identifiers,
+and later conformance tooling. The current implementation uses JSON for the
+ledger, named record fields, string-valued change UIDs, and a regular commit
+subject form:
+
+\begin{center}
+\texttt{[PROJECT\_ID][CHANGE\_UID] MESSAGE}.
+\end{center}
+
+Basic conformance can therefore be assessed through JSON parsing, required-field
+checks, identifier and subject parsing, and exact comparison of the shared
+message. Projects may retain extension fields and omit inapplicable optional
+fields, which reduces uniformity. A future schema may strengthen
+interoperability, but the present requirement should be evaluated against the
+documented protocol rather than capabilities of tools that have only been
+proposed.
+
+\paragraph{DR6: Human readability.}
+The record should remain understandable to a future maintainer without requiring
+specialised ledger software. Human readability is necessary because GbCL is
+intended to support review, maintenance, and collaboration as well as automated
+checking. The fields for activity, reviewed material, changes, findings,
+validation, and limitations separate different kinds of explanation, while the
+commit subject provides a concise history entry.
+
+Syntax alone cannot establish this quality. It should be evaluated by asking
+participants who did not perform the original work to identify the purpose,
+scope, outcome, checks, and unresolved issues of sampled changes. Measures may
+include accuracy, agreement, time, requests for clarification, and comparison
+with ordinary Git messages or an independently maintained activity log.
+
+\subsection{History Integrity}
+
+\paragraph{DR7: Append-only recording.}
+Later corrections should not silently replace earlier records. Preserving the
+original record and adding a new corrective activity makes the evolution of the
+project and of the protocol inspectable. GbCL therefore treats the ledger as
+append-only after initialization and assigns a new UID, record, and commit to a
+later correction.
+
+For a parent--child commit pair, a structural check can determine whether the
+new logical commit appended one record while leaving preceding records
+unchanged. This property is relative to the retained Git history: ordinary Git
+can be rebased or rewritten, so append-only behaviour does not by itself provide
+immutable or externally authenticated history.
+
+\subsection{Portability, Change Scope, and Adoption Cost}
+
+\paragraph{DR8: Platform independence.}
+The protocol should not require a particular AI model, assistant, editor, or
+service provider. This reduces lock-in and allows humans, AI assistants, and
+mixed teams to use the same recorded representation. The current design is
+expressed through repository files, JSON, and Git conventions. AI-specific
+instruction files may support an individual project, but they are not mandatory
+parts of GbCL.
+
+Portability should be assessed by applying the protocol with different
+participants and development environments and verifying that the same core
+records and associations can be produced and interpreted. This requirement is
+platform independence with respect to AI and development tooling; the GbCL
+variant described in this article deliberately depends on Git. Adaptations to
+other version-control systems would require separate definitions and evidence.
+
+\paragraph{DR9: Scoped changes.}
+Unrelated or pre-existing modifications should not be silently attributed to
+the active logical change. A coherent scope improves reviewability and prevents
+the ledger from claiming provenance for work that it did not produce. The
+protocol requires status inspection before editing and again before staging or
+committing, explicit staging of related paths, staged-diff inspection, and use
+of a defined external-change policy when other work is present.
+
+Evaluation should compare the paths and hunks in the associated commit with the
+recorded activity and with the repository state observed at the protocol's
+checkpoints. Robustness cases should include disjoint changes, overlapping
+target files, pre-staged content, concurrent modification, conflicts, and
+uncertain ownership. A clean commit boundary supports attribution but does not
+establish authorship or substantive correctness.
+
+\paragraph{DR10: Low adoption cost.}
+Adoption should not require infrastructure disproportionate to the value of the
+recorded history. The present approach uses ordinary files and Git, can be
+initialized by copying a small starter set, and remains usable without a
+dedicated database or validation service. This is an intended advantage rather
+than a property established by the file count alone.
+
+Evaluation should measure initialization time, per-change recording and review
+effort, additional interactions, storage growth, maintenance work, and errors
+introduced by the protocol. These costs should be examined across tasks of
+different duration and complexity. A workflow that is lightweight for a
+long-running individual research project may still be unsuitable for a large,
+highly concurrent repository.
+
+\subsection{Explicit Validation and Evidential Limits}
+
+\paragraph{DR11: Explicit validation.}
+The record should state which checks were actually completed, their reported
+outcomes, and the limitations that affect interpretation. This prevents an
+intended test plan from being presented as an executed check and helps later
+participants decide what evidence exists and what remains to be done. In the
+current ledger convention, validation and limitations are separate fields;
+reviewed material must likewise describe only what was actually examined.
+
+Evaluation can inspect whether records identify concrete checks and outcomes,
+whether supporting outputs or reproducible procedures are available where
+claimed, and whether failures and missing checks are disclosed. A ledger entry
+is an assertion by its recorder, not an independent attestation. Consequently,
+DR11 concerns explicit and traceable reporting; stronger claims require
+independent execution, review, or preserved verification evidence.
+
+\subsection{Trade-offs and Use in Evaluation}
+
+The requirements expose trade-offs that the evaluation must preserve rather
+than conceal. More detailed records may improve interpretation while increasing
+time, storage, privacy exposure, and review burden. Flexible project-specific
+fields may ease adoption while weakening interoperability. Human-readable prose
+may carry essential context but resist complete automatic validation. Simple
+whole-second identifiers reduce infrastructure needs but require collision and
+branch-scope handling. Strict scope isolation protects provenance but may
+interrupt work in repositories with substantial concurrent activity.
+
+DR2, DR3, DR5, and DR7 contain substantial structural components that can be
+tested automatically. DR4, DR8, DR9, and DR11 combine structural inspection
+with operational evidence. DR1, DR6, and DR10 depend especially on empirical
+assessment of continuity, interpretation, and cost. The evaluation should report
+results requirement by requirement and should not treat syntactic conformance as
+evidence that the recorded activity, artifact, or scientific conclusion is
+correct.

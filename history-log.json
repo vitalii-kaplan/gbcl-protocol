@@ -113,6 +113,45 @@
         "The directories and LaTeX build files remain planned and will be created only when meaningful content is added.",
         "Springer LNCS template redistribution terms were not reviewed in this change; local template files remain ignored unless permission is established."
       ]
+    },
+    {
+      "id": "2026-12-22-draft-design-requirements",
+      "change_uid": "1797950481",
+      "date": "2026-12-22",
+      "actor": "OpenAI Codex",
+      "message": "Draft design requirements",
+      "activity": "Created the initial Springer LNCS manuscript scaffold and drafted Section 3, Design Requirements, from the current GbCL protocol and research plan.",
+      "reviewed": [
+        "AGENTS.md, GbCL.md, the complete history-log.json, and the clean repository state",
+        "The research objectives, existing protocol summary, design requirements, conceptual model, and proposed manuscript structure in docs/GbCL_Article_1_Research_Plan.md",
+        "The current repository guidance and protocol descriptions relevant to persistent context, traceability, external changes, adoption, validation, and evidential limits",
+        "Springer Nature's official LaTeX author-support page and current proceedings-template conventions",
+        "The compiled manuscript text, build log, PDF metadata, and rendered first and final pages"
+      ],
+      "changes": [
+        "Created manuscript/main.tex using the Springer LNCS llncs document class, T1 font encoding, NewTX fonts, manuscript title, author name, and incremental Section 3 numbering.",
+        "Created manuscript/sections/03-design-requirements.tex with the current rationale, realization, evaluation approach, and limits for DR1 through DR11, followed by cross-requirement trade-offs and evaluation implications.",
+        "Created manuscript/latexmkrc and manuscript/Makefile so the LaTeX source builds reproducibly into the ignored manuscript/build directory.",
+        "Created manuscript/README.md with the current draft scope, build procedure, Springer template dependency, and unresolved manuscript metadata and submission boundaries."
+      ],
+      "key_findings": [
+        "DR2, DR3, DR5, and DR7 have substantial structurally checkable components; DR1, DR6, and DR10 depend especially on empirical assessment; the remaining requirements combine structural and operational evidence.",
+        "Protocol conformance does not establish semantic accuracy, completeness, authenticity, artifact correctness, or scientific validity.",
+        "The initial Design Requirements section occupies five LNCS-formatted pages; no target section proportion or final manuscript size was assumed."
+      ],
+      "validation": [
+        "Built manuscript/main.tex successfully with latexmk, pdflatex, and local llncs class version 2.25; the generated PDF contains five pages.",
+        "Confirmed that all eleven requirements DR1 through DR11 occur once and in identifier order.",
+        "Confirmed that the LaTeX log contains no overfull boxes, underfull boxes, undefined references, or compilation errors; one non-fatal amsmath warning about redefining the vec accent remains from the LNCS and NewTX package combination.",
+        "Extracted the compiled PDF text and visually inspected the rendered first and final pages for section numbering, typography, clipping, and completion.",
+        "Confirmed that manuscript/build is ignored and the generated PDF is untracked.",
+        "Parsed the updated history-log.json successfully with jq, confirmed that the new UID is unique and unused in retained Git history, and confirmed that git diff --check reported no whitespace errors."
+      ],
+      "limitations": [
+        "Sections 1 and 2, the abstract, bibliography, affiliation, and venue-specific declarations have not yet been added or confirmed.",
+        "The requirements are based on the current protocol and research plan; their literature-based justification and empirical evaluation remain future work.",
+        "The Springer class and template files are supplied by the local TeX installation and are not committed to this repository."
+      ]
     }
   ]
 }
