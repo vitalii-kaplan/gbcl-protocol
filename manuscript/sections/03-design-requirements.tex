@@ -1,21 +1,22 @@
 \section{Design Requirements}
 \label{sec:design-requirements}
 
-The Git-backed Change Ledger (GbCL) is intended to connect two complementary
-representations of a completed project change: a structured explanation of the
-activity and the authoritative tracked file change preserved by Git. The design
-requirements in this section translate that objective into properties against
-which the protocol can be examined. They were derived from the practical
-problem addressed by GbCL and the constraints of ordinary Git repositories.
-They are stated before the main evaluation so that
-the criteria are not selected retrospectively to match favourable observations.
+This section formulates the design requirements against which the proposed
+Git-backed Change Ledger (GbCL) protocol will be examined. The requirements
+translate the original problem, solution objectives, and constraints of ordinary
+Git repositories into explicit properties that the protocol is intended to
+satisfy. They are stated before the main evaluation so that the criteria are not
+selected retrospectively to match favourable observations.
 
-The requirements do not all have the same evidential status. Some define
-structural invariants that can be checked from a ledger and Git history. Others,
-such as human readability and low adoption cost, are desired qualities that
-require empirical assessment. Conformance to a structural requirement does not
-establish that a ledger statement is accurate, that the recorded work was
-performed correctly, or that the resulting artifact is valid.
+For each requirement, the section explains its rationale, how the proposed
+protocol addresses it, how conformance or support could be examined, and what
+such evidence would not establish. Some requirements define structural
+invariants that can be checked from a ledger and Git history. Others, such as
+human readability and low adoption cost, are intended qualities whose practical
+achievement requires empirical assessment. In either case, satisfying a design
+requirement does not establish that a ledger statement is accurate, that the
+recorded work was performed correctly, that the resulting artifact is valid, or
+that GbCL is superior to an alternative approach.
 
 \subsection{Persistent Context and Change Identity}
 
@@ -38,12 +39,15 @@ presence of files is insufficient: the assessment must consider whether the
 relevant information is findable, current, and interpretable.
 
 \paragraph{DR2: Change identification.}
-Each recorded logical change should be distinguishable within the applicable
+Each completed checkpoint should be distinguishable within the applicable
 project and retained history. Distinct identity enables lookup, cross-reference,
 and automated association without relying on an ambiguous natural-language
-description alone. The proposed convention combines a stable project identifier,
-a change UID represented as whole POSIX seconds, and a concise message. The UID
+description alone. During checkpoint preparation, after the scope and outcome
+are stable, the proposed convention combines a stable project identifier, a
+change UID represented as whole POSIX seconds, and a concise message. The UID
 and message are stored in the ledger record and repeated in the commit subject.
+Provisional work does not receive this completed-checkpoint identity merely
+because files have been edited.
 
 Conformance can be checked by parsing the relevant records and commit subjects,
 testing the prescribed format, and searching for duplicate UIDs within the
@@ -54,13 +58,15 @@ identifier does not prove that all material activities were recorded.
 \subsection{Traceability and Historical Reconstruction}
 
 \paragraph{DR3: Artifact traceability.}
-A ledger record should be associable with the Git commit that contains the
-material change described by that record. This association is the central
+A completed ledger record should be associable with the Git commit that contains
+the material change described by that record. This association is the central
 design objective of GbCL: the ledger supplies semantic context, while Git
 supplies the authoritative tracked diff. The proposed protocol uses the shared
 project ID, change UID, and exact short message as an association key. It also
 requires the new ledger record and the related tracked files to be committed
-together.
+together. The association is created only when the work becomes an authorized
+checkpoint; GbCL does not itself grant commit authority. Identified work may
+therefore remain uncommitted without constituting a malformed checkpoint.
 
 An evaluation can match ledger keys to commit subjects, verify that exactly one
 record was appended in the corresponding logical commit, inspect whether the
@@ -152,19 +158,27 @@ variant described in this article deliberately depends on Git. Adaptations to
 other version-control systems would require separate definitions and evidence.
 
 \paragraph{DR9: Scoped changes.}
-Unrelated or pre-existing modifications should not be silently attributed to
-the active logical change. A coherent scope improves reviewability and prevents
-the ledger from claiming provenance for work that it did not produce. The
-protocol requires status inspection before editing and again before staging or
-committing, explicit staging of related paths, staged-diff inspection, and use
-of a defined external-change policy when other work is present.
+External, unresolved, or unrelated modifications should not be silently
+attributed to the active activity. A coherent scope improves reviewability and
+prevents the ledger from claiming provenance for work whose relationship to the
+activity has not been established. The protocol requires Git-state inspection
+before starting or resuming an activity and again before staging or committing.
+Existing modifications are classified as identified work in progress for the
+same activity, external work, or unresolved work. Same-activity work may remain
+uncommitted, whereas work with unknown ownership, purpose, or activity
+relationship cannot be claimed as current merely because it is present. The
+protocol additionally requires explicit staging of related paths, staged-diff
+inspection, and application of the configured external-change policy.
 
 Evaluation should compare the paths and hunks in the associated commit with the
 recorded activity and with the repository state observed at the protocol's
-checkpoints. Robustness cases should include disjoint changes, overlapping
-target files, pre-staged content, concurrent modification, conflicts, and
-uncertain ownership. A clean commit boundary supports attribution but does not
-establish authorship or substantive correctness.
+checkpoints. Robustness cases should include resumption of identified work after
+a context interruption, unresolved ownership or purpose, disjoint external
+changes, overlapping target files, pre-staged content, concurrent modification,
+and conflicts. The assessment should test whether context can be re-established
+without either misclassifying same-activity work as external or absorbing
+unresolved work into the checkpoint. A clean commit boundary supports
+attribution but does not establish authorship or substantive correctness.
 
 \paragraph{DR10: Low adoption cost.}
 Adoption should not require infrastructure disproportionate to the value of the
@@ -173,12 +187,13 @@ initialized by copying a small starter set, and remains usable without a
 dedicated database or validation service. This is an intended advantage rather
 than a property established by the file count alone.
 
-Evaluation should measure initialization time, per-change recording and review
-effort, additional interactions, storage growth, maintenance work, and errors
-introduced by the protocol. These costs should be examined across tasks of
-different duration and complexity. A workflow that is lightweight for a
-long-running individual research project may still be unsuitable for a large,
-highly concurrent repository.
+Evaluation should measure initialization time, per-checkpoint recording and
+review effort, authorization interactions, the cost of re-establishing context
+when work resumes, storage growth, maintenance work, and errors introduced by
+the protocol. These costs should be examined across tasks of different duration
+and complexity. A workflow that is lightweight for a long-running individual
+research project may still be unsuitable for a large, highly concurrent
+repository.
 
 \subsection{Explicit Validation and Evidential Limits}
 
@@ -205,8 +220,11 @@ time, storage, privacy exposure, and review burden. Flexible project-specific
 fields may ease adoption while weakening interoperability. Human-readable prose
 may carry essential context but resist complete automatic validation. Simple
 whole-second identifiers reduce infrastructure needs but require collision and
-branch-scope handling. Strict scope isolation protects provenance but may
-interrupt work in repositories with substantial concurrent activity.
+branch-scope handling. Separating work in progress from authorized checkpoints
+avoids treating every intermediate edit as completed provenance, but introduces
+authorization and context-re-establishment interactions. Strict scope isolation
+protects provenance but may interrupt work in repositories with substantial
+concurrent activity.
 
 DR2, DR3, DR5, and DR7 contain substantial structural components that can be
 tested automatically. DR4, DR8, DR9, and DR11 combine structural inspection

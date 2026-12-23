@@ -223,6 +223,43 @@
         "The source repository has no release tag for version 1.1, so the exact source commit is recorded as the revision.",
         "This checkpoint updates the portable GbCL documents and ledger metadata only; project-specific AGENTS.md wording and the research manuscript have not yet been reconciled with version 1.1."
       ]
+    },
+    {
+      "id": "2026-12-23-align-design-requirements-with-gbcl-1-1",
+      "change_uid": "1798045583",
+      "date": "2026-12-23",
+      "actor": "OpenAI Codex",
+      "message": "Align design requirements with GbCL 1.1",
+      "activity": "Aligned the manuscript's Design Requirements section with GbCL protocol version 1.1 and refocused the section introduction on the role and evidential scope of design requirements.",
+      "reviewed": [
+        "AGENTS.md, GbCL.md version 1.1, the complete history-log.json, the repository state, and the existing Section 3 work-in-progress diff",
+        "The design-requirements and evaluation guidance in docs/GbCL_Article_1_Research_Plan.md",
+        "The user's direction to frame the section as ex ante requirements for examining protocol support and limitations rather than practical effectiveness"
+      ],
+      "changes": [
+        "Rewrote the Section 3 introduction to explain the origin, purpose, assessment role, and evidential limits of the design requirements without using it as a protocol-workflow overview.",
+        "Updated DR2 and DR3 to distinguish provisional work from an identified, authorized checkpoint and to state when the UID and ledger-commit association are created.",
+        "Updated DR9 to distinguish same-activity work in progress, external work, and unresolved work, including resumed-session context re-establishment cases.",
+        "Updated DR10 and the trade-off discussion to include authorization and context-re-establishment interactions as operational costs while retaining the existing eleven-requirement structure."
+      ],
+      "key_findings": [
+        "Design requirements provide criteria for examining whether the proposed protocol addresses its originating problem, objectives, and constraints; they do not by themselves demonstrate practical effectiveness or superiority.",
+        "Structural conformance can be checked for some requirements, while intended qualities such as human readability and low adoption cost require empirical assessment.",
+        "GbCL 1.1's separation of work in progress from completed checkpoints affects the operationalisation of change identity, traceability, scoped changes, and adoption cost without requiring a new design requirement."
+      ],
+      "validation": [
+        "Built manuscript/main.tex successfully with latexmk and local LNCS class version 2.25; the ignored output is a five-page PDF.",
+        "Confirmed that DR1 through DR11 remain present once each and in identifier order.",
+        "Extracted the compiled PDF text and inspected the revised introduction and version 1.1 terminology for completeness and coherence.",
+        "Visually inspected the rendered pages containing the revised introduction, checkpoint identity, scoped-change, cost, and trade-off text; no clipping or layout defect was observed.",
+        "Confirmed that the LaTeX log contains no overfull boxes, underfull boxes, undefined references, or compilation errors; the previously reported non-fatal amsmath vec-accent warning remains.",
+        "Parsed the updated history-log.json successfully with jq, confirmed that change UID 1798045583 is unique and unused in retained Git commit subjects, and confirmed that git diff --check reported no whitespace errors."
+      ],
+      "limitations": [
+        "This checkpoint revises only Section 3; the research plan's older summary and conceptual model have not yet been aligned with GbCL 1.1.",
+        "The requirements specify intended properties and assessment boundaries; empirical evaluation of practical effectiveness, usability, and operational cost remains future work.",
+        "The generated manuscript PDF is routine ignored build output and is not included in the commit."
+      ]
     }
   ]
 }
