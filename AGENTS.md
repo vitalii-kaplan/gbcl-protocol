@@ -114,6 +114,15 @@ Read-only investigation does not require a commit unless it produces a durable p
 - Do not represent a model's private reasoning as captured provenance. Record observable inputs, actions, artifacts, decisions, and stated rationale at an appropriate level.
 - Use precise, reader-facing prose. Clearly distinguish the normative protocol, the current reference implementation, proposed tooling, research plans, and demonstrated results.
 
+## Manuscript prose style
+
+- Write in a formal scientific style that remains clear and readable. The prose should be restrained but not dry, and accessible without becoming conversational or simplistic.
+- Prefer direct sentences, familiar precise terms, and explicit logical connections. Avoid ornate or fashionable wording, unnecessary jargon, promotional language, rhetorical exaggeration, and telegraphic fragments.
+- Use technical terms consistently and define unfamiliar concepts when they first become necessary. Do not replace a precise established term merely for stylistic variety.
+- Organize paragraphs by their role in the argument. For each design requirement, first formulate the question or problem, then explain why it matters, and finally state how it can be checked or measured and what that evidence cannot establish.
+- Express this structure through connected article prose rather than editorial labels such as `Problem`, `Importance`, or `Assessment`, unless such labels are explicitly required for the manuscript format.
+- Keep claims proportional to the evidence and separate intended properties, protocol conformance, empirical findings, and limitations.
+
 ## Editing boundaries
 
 - Preserve the append-only history of `history-log.json`.

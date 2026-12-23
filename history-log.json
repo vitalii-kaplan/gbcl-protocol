@@ -260,6 +260,31 @@
         "The requirements specify intended properties and assessment boundaries; empirical evaluation of practical effectiveness, usability, and operational cost remains future work.",
         "The generated manuscript PDF is routine ignored build output and is not included in the commit."
       ]
+    },
+    {
+      "id": "2026-12-23-refine-design-requirements-structure",
+      "change_uid": "1798056324",
+      "date": "2026-12-23",
+      "actor": "OpenAI Codex",
+      "message": "Refine design requirements structure and style",
+      "activity": "Revised Section 3 for a consistent scientific style and recorded the manuscript prose guidance.",
+      "reviewed": [
+        "Project guidance, GbCL 1.1, the project ledger, the research plan's design requirements, and the pending manuscript and guidance diffs",
+        "The compiled manuscript text and LaTeX build log"
+      ],
+      "changes": [
+        "Added project-local guidance on clear scientific prose and the structure of each design requirement.",
+        "Reworked DR1 through DR11 to explain the problem, its importance, the protocol response, and the assessment approach and limits. Updated the introduction to preview this structure and clarified the wording about inspecting one project state in DR4.",
+        "Split the closing discussion into 3.7 Trade-offs and 3.8 Use in Evaluation."
+      ],
+      "validation": [
+        "Confirmed that make pdf reports the six-page PDF up to date and that extracted PDF text contains DR1 through DR11 in order and both closing subsection headings.",
+        "Checked the LaTeX log and found only the existing non-fatal amsmath warning about redefining the vec accent. Confirmed the PDF is ignored.",
+        "Checked the manuscript and guidance diff for whitespace errors and confirmed that the checkpoint UID was unused."
+      ],
+      "limitations": [
+        "The assessment methods describe planned evaluation."
+      ]
     }
   ]
 }
