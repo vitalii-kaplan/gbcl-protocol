@@ -12,7 +12,8 @@
   },
   "gbcl": {
     "source": "https://github.com/vitalii-kaplan/git-backed-change-ledger",
-    "revision": "7e6ce88715cfc281b94285488a35f7bf784ca31e",
+    "protocol_version": "1.1",
+    "revision": "eb98cd31cb9f93d969a45fef94c33ceb9d911c0a",
     "external_changes_policy": "REPOSITORY_LOCKDOWN"
   },
   "records": [
@@ -189,6 +190,38 @@
         "The context-discontinuity scenario has not been executed with an independent fresh session and does not yet establish a comparative benefit.",
         "The work-in-progress and commit-authorization model used for this activity is an experimental workflow and has not yet been incorporated into the normative GbCL documents.",
         "The UID was generated during authorized checkpoint preparation rather than before editing, as a deliberate test of the proposed workflow change."
+      ]
+    },
+    {
+      "id": "2026-12-23-adopt-gbcl-protocol-version-1-1",
+      "change_uid": "1798041681",
+      "date": "2026-12-23",
+      "actor": "OpenAI Codex",
+      "message": "Adopt GbCL protocol version 1.1",
+      "activity": "Updated the repository's portable GbCL documents and ledger metadata to the promoted protocol version 1.1 source revision.",
+      "reviewed": [
+        "AGENTS.md, the previous GbCL.md, the complete history-log.json, and the clean repository state",
+        "The promoted starter-kit ADOPTION.md, GbCL.md, and GbCL-External-Changes.md at source commit eb98cd31cb9f93d969a45fef94c33ceb9d911c0a",
+        "The source commits introducing work-in-progress checkpoint rules and explicit protocol versioning"
+      ],
+      "changes": [
+        "Replaced ADOPTION.md, GbCL.md, and GbCL-External-Changes.md with the exact promoted version 1.1 starter-kit documents.",
+        "Added gbcl.protocol_version 1.1 to the project ledger and advanced gbcl.revision from the adoption revision to the exact version 1.1 source commit.",
+        "Adopted the distinction between identified work in progress and completed authorized checkpoints, including explicit commit-authorization and resumed-work rules."
+      ],
+      "key_findings": [
+        "Protocol version, ledger schema version, and exact source revision are separate identifiers.",
+        "GbCL version 1.1 permits identified work from the same activity to remain uncommitted and requires ownership and activity context to be re-established when work resumes."
+      ],
+      "validation": [
+        "Confirmed byte-for-byte equality of all three updated Markdown files with their promoted starter-kit counterparts at source commit eb98cd31cb9f93d969a45fef94c33ceb9d911c0a.",
+        "Confirmed that the relative links between GbCL.md and GbCL-External-Changes.md resolve.",
+        "Parsed the updated history-log.json successfully with jq and confirmed that change UID 1798041681 is unique in the ledger and absent from retained Git commit subjects.",
+        "Inspected the complete protocol-document diff and confirmed that git diff --check reported no whitespace errors."
+      ],
+      "limitations": [
+        "The source repository has no release tag for version 1.1, so the exact source commit is recorded as the revision.",
+        "This checkpoint updates the portable GbCL documents and ledger metadata only; project-specific AGENTS.md wording and the research manuscript have not yet been reconciled with version 1.1."
       ]
     }
   ]
