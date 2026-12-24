@@ -1,7 +1,7 @@
 \section{Reference Implementation}
 \label{sec:reference-implementation}
 
-The GbCL reference implementation is distributed in the \texttt{starter-kit/}
+The GbCL reference implementation is available in the \texttt{starter-kit/}
 directory of the protocol repository~\cite{gbcl-repository}. It uses ordinary
 Git operations and plain-text files. Participants can maintain the ledger
 with Git and a text editor and check its syntax with a standard JSON parser.
@@ -14,32 +14,25 @@ GbCL in a Git repository. \texttt{GbCL.md} specifies the core protocol, and
 \texttt{GbCL-External-Changes.md} defines the policies for external or
 unresolved changes. \texttt{history-log.json} provides an uninitialized
 ledger, and \texttt{GbCL-LICENSE} accompanies the distributed files. The
-adopting project copies these files into its repository root and
-initializes its own ledger.
+project team copies these files into the repository root and initializes
+the project ledger.
 
 \subsection{Adoption and Project Configuration}
 
-During initialization, the project records its identifier and the purpose
-of its ledger, confirms the protocol version, records the upstream release
-tag or source commit when known, and selects an external-change policy.
+During initialization, participants record the project identifier and the
+purpose of the ledger, confirm the protocol version, record the upstream
+release tag or source commit if known, and select an external-change policy.
 The protocol version identifies the rules in use, the ledger schema version
 identifies the record structure, and the source revision identifies the
 specific upstream snapshot. Projects can also document their own review,
 validation, and commit-authorization practices.
 
-The first authorized GbCL checkpoint commits the starter files together
-with the ledger entry that records their initialization. This establishes
-the starting point for prospective recording. Earlier commits remain
-available in Git, while the initialized ledger documents activities from
-adoption onward.
+In the first authorized GbCL checkpoint, participants commit the starter
+files together with the ledger entry that records their initialization.
+Earlier commits remain available in Git, and the initialized ledger
+documents activities from adoption onward.
 
 \subsection{Possible Extensions}
-
-One proposed addition to the adoption guide is a short set of example
-prompts for AI assistants. The examples would cover preparing adoption for
-review, making provisional edits, resuming work, and authorizing a
-checkpoint. Separate prompts for editing and committing would illustrate
-how a user can review work in progress before authorizing its commit.
 
 The JSON ledger and structured commit subject provide inputs for automated
 checks. A validator could match ledger records to commits, flag duplicate

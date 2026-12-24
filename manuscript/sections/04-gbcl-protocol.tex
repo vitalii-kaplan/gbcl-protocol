@@ -9,12 +9,12 @@ repository.
 
 \subsection{Linking the Ledger to Git History}
 
-GbCL connects two accounts of a completed change. The Git commit preserves
+GbCL connects a completed change to its explanation. The Git commit preserves
 the changes to tracked files. A structured record in
 \texttt{history-log.json} explains the purpose of the work, the material
 reviewed, the outcome, the checks performed, and any remaining limitations.
-Together, they allow a later participant to read the explanation and inspect
-the changes it describes.
+A later participant can read the explanation and inspect the changes it
+describes.
 
 The ledger record and the commit are linked through a project identifier, a
 change UID, and a shared short message. The commit contains both the project
@@ -44,10 +44,10 @@ correctness of the work requires evidence beyond that link.
 \subsection{External Changes}
 
 GbCL calls for inspecting the Git state when starting or resuming an activity
-and again before staging or committing. Identified edits from the same
-activity can remain work in progress. Changes made independently and changes
-whose ownership, purpose, or relationship to the activity is unclear are
-handled under the project's external-change policy. This policy determines
+and again before staging or committing. Edits identified as part of the same
+activity can remain work in progress. The project's external-change policy
+governs independent edits and changes whose ownership, purpose, or relationship
+to the activity is unclear. The policy determines
 when work can proceed and how independently produced changes are kept
 separate from the active checkpoint. The policy options and conditions for
 stopping are documented in

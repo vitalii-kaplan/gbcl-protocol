@@ -1,16 +1,16 @@
 \section{Design Requirements}
 \label{sec:design-requirements}
 
-This section formulates the design requirements used to examine the proposed
-Git-backed Change Ledger (GbCL) protocol. They translate the original problem,
-solution objectives, and constraints of ordinary Git repositories into explicit
-intended properties. Stating them before the main evaluation reduces the risk of
-selecting criteria retrospectively to match favourable observations.
+The design requirements for the proposed Git-backed Change Ledger (GbCL)
+protocol specify what it should achieve given the original problem, the design
+objectives, and the constraints of ordinary Git repositories. Defining the
+requirements before the main evaluation reduces the risk of selecting criteria
+retrospectively to match favorable observations.
 
 Each requirement defines the problem, explains why it is important, and
-describes the proposed protocol response. It then states how conformance or
-support can be checked or measured and what the resulting evidence cannot
-establish. Some requirements define structural invariants that can be checked
+describes how the proposed protocol addresses it. Each requirement also states
+how to assess it and explains the limits of the resulting evidence. Some
+requirements define structural invariants that can be checked
 from a ledger and Git history. Others, such as human readability and low
 adoption cost, are intended qualities whose practical achievement requires
 empirical assessment. In either case, satisfying a design requirement does not
@@ -38,16 +38,17 @@ context, while other tracked project files may preserve requirements, methods,
 decisions, and current artifacts. GbCL does not require all project knowledge to
 be duplicated in the ledger.
 
-The requirement can be assessed by selecting completed checkpoints and asking a
-later participant, without access to the original conversation, to reconstruct
-their purpose, scope, outcome, reviewed materials, validation, and known
-limitations from the repository. Relevant measures may include reconstruction
-accuracy and completeness, time required, requests for clarification, and
-failures to locate or interpret necessary information. The presence of a ledger
-or other documentation is not sufficient: the recorded context must also be
-findable, current, and understandable. Successful reconstruction would support
-this requirement, but would not establish that the preserved information is
-accurate or complete.
+The requirement can be assessed by asking a later participant to use the
+repository to reconstruct the purpose, scope, outcome, materials reviewed,
+validation, and known limitations of selected checkpoints. The participant
+would work without access to the original conversation. Measures may include
+reconstruction accuracy and completeness, time required, requests for
+clarification, and failures to locate or interpret necessary information.
+To support reconstruction,
+the recorded context must be easy to find, up to date, and understandable.
+Successful reconstruction would support this requirement. Establishing the
+accuracy and completeness of the preserved information requires separate
+evidence.
 
 \paragraph{DR2: Change identification.}
 This requirement asks whether each completed checkpoint can be distinguished
@@ -63,17 +64,17 @@ Distinct identification is necessary for lookup, cross-reference, and automated
 association of records with commits. It also allows later participants to refer
 to a specific checkpoint without relying on a description that may apply to
 several activities. Provisional work does not receive a completed-checkpoint
-identity merely because files have been edited. Whole-second UIDs remain a
-simple convention rather than a globally coordinated identifier and may collide
+identity merely because files have been edited. Whole-second UIDs use a
+simple convention without global coordination and may collide
 during concurrent or distributed work.
 
 The requirement can be checked by parsing ledger records and commit subjects,
 validating the prescribed identifier and subject formats, comparing the shared
 messages exactly, and searching for duplicate UIDs within a declared scope.
 Results should report unmatched, duplicated, or ambiguous identifiers and the
-branches or history range examined. A unique and well-formed identifier supports
-distinguishability, but does not prove that every material activity was recorded
-or that the associated record is accurate.
+branches or history range examined. A unique and well-formed identifier helps
+distinguish a checkpoint. The completeness of the history and the accuracy of
+the associated record require separate evidence.
 
 \subsection{Traceability and Historical Reconstruction}
 
@@ -89,9 +90,8 @@ Traceability is important because a ledger that cannot be connected to the
 underlying file change may become an independent account whose scope cannot be
 verified. A reliable association allows later review of both the explanation
 and the exact committed artifacts. The association is created only when the work
-becomes an authorized checkpoint; GbCL does not itself grant commit authority,
-and identified work may remain uncommitted without constituting a malformed
-checkpoint.
+becomes an authorized checkpoint. Commit authority comes from outside GbCL,
+and identified edits can remain uncommitted as work in progress.
 
 The requirement can be checked by matching ledger keys to commit subjects,
 confirming that the corresponding commit appends the expected record, and
@@ -133,7 +133,7 @@ proposed protocol uses JSON, named record fields, string-valued change UIDs, and
 a regular commit-subject form:
 
 \begin{center}
-\texttt{[PROJECT\_ID][CHANGE\_UID] MESSAGE}.
+\texttt{MESSAGE [PROJECT\_ID][CHANGE\_UID]}.
 \end{center}
 
 Machine readability is important because structured records support automated
@@ -154,7 +154,7 @@ proposed.
 
 \paragraph{DR6: Human readability.}
 This requirement asks whether a future maintainer can understand a ledger record
-without specialised GbCL software or access to the original working session.
+without specialized GbCL software or access to the original working session.
 Machine-readable syntax alone does not ensure that the purpose, scope, outcome,
 or limitations of an activity are clear. The proposed record separates activity,
 reviewed material, changes, findings, validation, and limitations, while the
@@ -169,11 +169,12 @@ project context rather than only as structured storage.
 
 The requirement can be measured by asking participants who did not perform the
 original work to identify the purpose, scope, outcome, checks, and unresolved
-issues of sampled checkpoints. Measures may include response accuracy,
+issues for sampled checkpoints. Measures may include response accuracy,
 agreement between participants, time required, and requests for clarification,
 with comparison against ordinary Git messages or an independently maintained
-activity log where appropriate. These results assess interpretation of the
-record; they do not prove that its statements are accurate or complete.
+activity log where appropriate. These results assess how participants interpret
+the record. Verifying the accuracy and completeness of its statements requires
+separate evidence.
 
 \subsection{History Integrity}
 
@@ -194,7 +195,7 @@ The requirement can be checked by comparing ledger states across parent--child
 commit pairs and confirming that the new checkpoint appends one record without
 altering or deleting preceding records. Correction cases should also be examined
 to confirm that they use a new UID and commit. This check establishes
-append-only behaviour only within the retained Git history. Git history can
+append-only behavior only within the retained Git history. Git history can
 still be rebased or rewritten, so the result does not provide immutability or
 external authentication.
 
@@ -210,9 +211,9 @@ they are not mandatory parts of GbCL.
 Platform independence is important because long-running projects may change
 tools or involve participants who use different development environments.
 Avoiding application-specific core records reduces lock-in and allows the same
-history to be interpreted by humans, AI assistants, and mixed teams. The GbCL
-variant examined in this article deliberately depends on Git; independence from
-Git is not part of this requirement.
+history to be interpreted by humans, AI assistants, and mixed teams. This
+requirement concerns independence from these tools and providers within a
+Git-based workflow.
 
 The requirement can be measured by applying the protocol with different
 participants, AI systems, or development environments and checking whether they
@@ -277,8 +278,7 @@ This requirement asks whether a ledger record distinguishes checks that were
 actually completed from checks that were planned, assumed, or left pending. The
 proposed record separates validation from limitations and requires reviewed
 material to describe only what was examined. Validation entries should identify
-the performed checks and their reported outcomes rather than merely name an
-intended procedure.
+which checks were performed and report their outcomes.
 
 Explicit validation is important because later participants need to know what
 evidence exists before relying on a checkpoint or deciding what remains to be
@@ -298,10 +298,11 @@ was performed correctly or that the resulting artifact is valid.
 
 \subsection{Trade-offs}
 
-The requirements expose trade-offs that the evaluation must preserve rather
-than conceal. More detailed records may improve interpretation while increasing
-time, storage, privacy exposure, and review burden. Flexible project-specific
-fields may ease adoption while weakening interoperability. Human-readable prose
+The evaluation must account for the trade-offs among these requirements.
+More detailed records may make changes easier to interpret while increasing
+the time, storage, and review effort required and exposing more information.
+Flexible project-specific fields may ease adoption while weakening
+interoperability. Human-readable prose
 may carry essential context but resist complete automatic validation. Simple
 whole-second identifiers reduce infrastructure needs but require collision and
 branch-scope handling. Separating work in progress from authorized checkpoints
