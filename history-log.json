@@ -285,6 +285,29 @@
       "limitations": [
         "The assessment methods describe planned evaluation."
       ]
+    },
+    {
+      "id": "2026-12-24-add-manuscript-section-headings",
+      "change_uid": "1798085433",
+      "date": "2026-12-24",
+      "actor": "OpenAI Codex",
+      "message": "Add manuscript section headings",
+      "activity": "Added the planned manuscript outline and a heading for cited materials.",
+      "reviewed": [
+        "Project guidance, GbCL 1.1, the project ledger, the research plan's manuscript outline, and the pending main.tex diff",
+        "The compiled manuscript section headings"
+      ],
+      "changes": [
+        "Added empty sections 1, 2, and 4 through 8 in main.tex and replaced the manual section counter with normal LaTeX numbering.",
+        "Added an unnumbered References heading after the Conclusion for cited materials, including GitHub projects."
+      ],
+      "validation": [
+        "Built the manuscript PDF and verified sections 1 through 8 and the final References heading in the extracted text.",
+        "Checked the working diff for whitespace errors and verified that the change UID was unused."
+      ],
+      "limitations": [
+        "The new sections are placeholders for future prose and bibliography entries."
+      ]
     }
   ]
 }
