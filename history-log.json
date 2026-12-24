@@ -486,6 +486,30 @@
       "limitations": [
         "The introduction and related work remain placeholders. The abstract describes application in this project and proposes evaluation in follow-up work."
       ]
+    },
+    {
+      "id": "2026-12-24-add-downloaded-article-references",
+      "change_uid": "1798135822",
+      "date": "2026-12-24",
+      "actor": "OpenAI Codex",
+      "message": "Add downloaded article references",
+      "activity": "Organized the local literature PDFs and added verified bibliographic metadata for the ten PDFs present at the checkpoint.",
+      "reviewed": [
+        "Project guidance, GbCL 1.2, the external-change playbook, the project ledger, and the repository state",
+        "PDF title pages, journal and conference records, arXiv records, the bibliography diff, and the rendered LNCS bibliography"
+      ],
+      "changes": [
+        "Added a Git ignore rule for literature/articles/ and organized local PDF filenames by DOI, using an underscore in place of the slash.",
+        "Added ten BibTeX entries with verified titles, author order, dates, DOIs, and applicable publication details. The two arXiv entries identify the downloaded preprint versions."
+      ],
+      "validation": [
+        "Confirmed that all ten current PDF filenames match the ten DOI entries and that Git ignores the PDFs.",
+        "Rendered all thirteen bibliography entries with the LNCS style in a temporary document. BibTeX reported no warnings or errors.",
+        "Checked the working-tree diff for whitespace errors and verified that the checkpoint UID was unused."
+      ],
+      "limitations": [
+        "The work verified bibliographic metadata. It did not assess the papers' findings or add manuscript citations."
+      ]
     }
   ]
 }
