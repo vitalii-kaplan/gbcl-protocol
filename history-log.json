@@ -308,6 +308,31 @@
       "limitations": [
         "The new sections are placeholders for future prose and bibliography entries."
       ]
+    },
+    {
+      "id": "2026-12-24-draft-gbcl-protocol-section",
+      "change_uid": "1798086592",
+      "date": "2026-12-24",
+      "actor": "OpenAI Codex",
+      "message": "Draft the GbCL protocol section",
+      "activity": "Drafted Section 4 and added the manuscript bibliography.",
+      "reviewed": [
+        "GbCL 1.1, the external-change guidance, and the research plan's outline for the protocol section",
+        "The official GitHub repository README and both cited protocol files",
+        "The Section 4 source, bibliography, build configuration, extracted PDF text, and LaTeX log"
+      ],
+      "changes": [
+        "Explained the ledger-to-commit link, work in progress, authorized checkpoints, and validation limits. Summarized external changes in one paragraph.",
+        "Cited the upstream repository, the specification that records the protocol version, and the external-change guidance. Explained that cited file paths are relative to the repository root.",
+        "Connected the manuscript to the LNCS bibliography style and configured the build to find literature/references.bib."
+      ],
+      "validation": [
+        "Built the eight-page PDF and verified Section 4, the References heading, and all three resolved citations.",
+        "Checked the LaTeX log, which retains the existing non-fatal amsmath vec warning, and confirmed that the PDF is ignored."
+      ],
+      "limitations": [
+        "The bibliography links to the upstream main branch, whose contents can change. Section 4 summarizes the reviewed protocol rather than reproducing its full rules."
+      ]
     }
   ]
 }
