@@ -1,0 +1,31 @@
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+This section discusses the benefits and drawbacks of using GbCL and the
+role of AI assistants in the protocol.
+
+The main benefits are a clearer record of why changes were made and a
+direct link to what changed. When participants (humans or AI assistants)
+resume work or review a change, they can read its purpose, reported checks,
+and open issues in the ledger, then inspect the commit.
+Tools can use the shared identifiers to check that the record
+and commit match.
+
+The main drawbacks are the effort of keeping the ledger and the limits of
+what it records. Participants must decide what belongs in each checkpoint,
+then write and review its entry. Intermediate edits, abandoned attempts,
+and actions in external services may be absent from the record. A reported
+test or review may still need separate evidence. Use of GbCL in projects
+where many contributors work concurrently has yet to be studied in depth.
+Supporting these workflows is an area for further development.
+
+The intended role of an AI assistant is to use and help maintain the
+project record. An assistant can read earlier entries to regain context
+in a new session and draft an entry for a change it helped make. GbCL
+was designed for projects that use AI assistants. Participants can also
+use it manually with a text editor and standard Git commands.
+
+GbCL remains in active development. Further tests and use in real projects
+may lead to changes in its implementation. Recording the protocol version,
+source revision, and project policy makes it possible to tell which rules
+applied in each case.

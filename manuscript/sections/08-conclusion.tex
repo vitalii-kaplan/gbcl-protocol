@@ -1,0 +1,18 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+This article presents Git-backed Change Ledger (GbCL), a protocol designed
+to facilitate AI-assisted development by preserving the explanation of a
+completed project change alongside its Git history. Each completed
+checkpoint links a structured ledger record to the commit that contains
+the record and its associated tracked changes.
+The reference starter kit provides a way to adopt this workflow in an
+ordinary Git repository.
+
+The article defines eleven design requirements and proposes methods for
+assessing them. Repository checks can establish whether the ledger and
+commit satisfy structural rules. Controlled comparisons and observations
+from real projects are needed to assess how well participants recover
+context, interpret records, and sustain the workflow in practice. The
+follow-up study will use the proposed methods to examine those outcomes
+and the conditions that affect them.
