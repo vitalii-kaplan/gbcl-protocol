@@ -30,13 +30,13 @@ GbCL joins these two representations:
 A GbCL commit subject has this form:
 
 ```text
-[PROJECT_ID][CHANGE_UID] MESSAGE
+MESSAGE [PROJECT_ID][CHANGE_UID]
 ```
 
 For example:
 
 ```text
-[example-project][1735689600] Update evidence checklist
+Update evidence checklist [example-project][1735689600]
 ```
 
 The corresponding ledger record contains the same UID and message:
@@ -55,6 +55,8 @@ The corresponding ledger record contains the same UID and message:
 ```
 
 The ledger update and the files it describes are committed together. Later corrections receive a new UID, record, and commit; prior records are not silently rewritten.
+
+GbCL 1.2 uses this message-first form. Earlier versions put the bracketed identifiers first; those historical commits remain valid and are not rewritten.
 
 ## What the protocol provides
 

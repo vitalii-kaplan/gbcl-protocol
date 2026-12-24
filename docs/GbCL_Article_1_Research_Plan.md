@@ -69,9 +69,11 @@ The current design described in the protocol repository provides the starting po
 - A logical change is represented by one ledger record and one corresponding Git commit.
 - The project ID, change UID, and shared short message associate the record and commit.
 - The current convention uses whole POSIX seconds for the change UID, with checks against identifier reuse.
-- The commit subject has the format:
+- Starting with GbCL 1.2, the commit subject has the format:
 
-  `[PROJECT_ID][CHANGE_UID] MESSAGE`
+  `MESSAGE [PROJECT_ID][CHANGE_UID]`
+
+  Versions 1.1 and the implicit 1.0 baseline used `[PROJECT_ID][CHANGE_UID] MESSAGE`; existing history retains the rule active when each checkpoint was created.
 
 - The ledger is maintained as an append-only `history-log.json`.
 - The ledger record preserves the activity, reviewed materials, changes, findings, validation actually performed, and limitations.

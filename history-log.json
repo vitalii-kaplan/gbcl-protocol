@@ -12,8 +12,8 @@
   },
   "gbcl": {
     "source": "https://github.com/vitalii-kaplan/git-backed-change-ledger",
-    "protocol_version": "1.1",
-    "revision": "eb98cd31cb9f93d969a45fef94c33ceb9d911c0a",
+    "protocol_version": "1.2",
+    "revision": "b0f3dd8affa949e36748ac0c42f86e1df6e0eb34",
     "external_changes_policy": "REPOSITORY_LOCKDOWN"
   },
   "records": [
@@ -379,6 +379,39 @@
       ],
       "limitations": [
         "Section 6 is an evaluation proposal. Experiments, measurements, and collection of practical usage history are reserved for follow-up work."
+      ]
+    },
+    {
+      "id": "2026-12-24-adopt-gbcl-protocol-version-1-2",
+      "change_uid": "1798110795",
+      "date": "2026-12-24",
+      "actor": "OpenAI Codex",
+      "message": "Adopt GbCL protocol version 1.2",
+      "activity": "Updated the repository to the promoted GbCL protocol version 1.2 and adopted message-first commit subjects prospectively.",
+      "reviewed": [
+        "AGENTS.md, GbCL.md version 1.1, the complete history-log.json, and the initially clean repository state",
+        "The promoted starter-kit ADOPTION.md, GbCL.md, GbCL-External-Changes.md, GbCL-LICENSE, and ledger template at source commit b0f3dd8affa949e36748ac0c42f86e1df6e0eb34",
+        "The source commit that introduced protocol version 1.2 and the subsequent source README release notes",
+        "The existing commit-subject descriptions in README.md and docs/GbCL_Article_1_Research_Plan.md"
+      ],
+      "changes": [
+        "Replaced ADOPTION.md and GbCL.md with the exact promoted version 1.2 starter-kit documents; GbCL-External-Changes.md and GbCL-LICENSE already matched the promoted copies.",
+        "Advanced the project ledger's protocol version to 1.2 and source revision to the commit that introduced and promoted version 1.2.",
+        "Updated project-local AI guidance, the repository overview, and the research plan to use message-first subjects for new checkpoints while preserving the identifier-first rule as historical version 1.1 and 1.0 behavior."
+      ],
+      "key_findings": [
+        "GbCL 1.2 changes new commit subjects from identifier-first to message-first form while retaining the project ID, change UID, and message as the association key.",
+        "The version 1.2 checkpoint itself is the first checkpoint in this repository that uses the message-first subject rule."
+      ],
+      "validation": [
+        "Confirmed byte-for-byte equality of ADOPTION.md and GbCL.md with their promoted starter-kit counterparts at source revision b0f3dd8affa949e36748ac0c42f86e1df6e0eb34, and confirmed that GbCL-External-Changes.md and GbCL-LICENSE were already identical.",
+        "Confirmed that all relative Markdown links in the changed files resolve to repository paths.",
+        "Parsed the updated history-log.json successfully with jq and confirmed that change UID 1798110795 is unique in the ledger and absent from retained Git commit subjects.",
+        "Inspected the complete diff, confirmed the protocol version and subject-format references are consistent, and confirmed that working-tree and staged git diff --check reported no whitespace errors."
+      ],
+      "limitations": [
+        "The source repository has no release tag for version 1.2, so the exact source commit is recorded as the revision.",
+        "No automated commit-subject tooling exists in this repository, and the new optional AI prompt examples were reviewed as documentation rather than exercised in a separate adoption."
       ]
     }
   ]
