@@ -333,6 +333,29 @@
       "limitations": [
         "The bibliography links to the upstream main branch, whose contents can change. Section 4 summarizes the reviewed protocol rather than reproducing its full rules."
       ]
+    },
+    {
+      "id": "2026-12-24-draft-reference-implementation-section",
+      "change_uid": "1798086982",
+      "date": "2026-12-24",
+      "actor": "OpenAI Codex",
+      "message": "Draft the reference implementation section",
+      "activity": "Added Section 5 to the GbCL manuscript.",
+      "reviewed": [
+        "The research plan's reference implementation outline, the starter-kit file list and adoption instructions, and the proposed AI prompt examples",
+        "The Section 5 draft, the extracted PDF text, and the LaTeX log"
+      ],
+      "changes": [
+        "Described the starter-kit files, project configuration, and prospective adoption through the first authorized checkpoint.",
+        "Presented AI prompt examples and automated conformance checks as possible extensions."
+      ],
+      "validation": [
+        "Built the nine-page manuscript and verified Section 5, its three subsections, and the repository citation in the extracted PDF text.",
+        "Checked the LaTeX log, which retains the existing non-fatal amsmath vec warning, and confirmed that the PDF is ignored."
+      ],
+      "limitations": [
+        "The section describes adoption and possible extensions. It reports no new deployment or evaluation results."
+      ]
     }
   ]
 }
