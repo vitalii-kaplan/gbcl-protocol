@@ -16,6 +16,30 @@
 
 \maketitle
 
+\begin{abstract}
+As AI assistants become part of development workflows across domains,
+projects increasingly involve sustained collaboration between humans and
+AI assistants. Conventions and management practices for these projects
+are still evolving. When changes made with AI assistance and the checks
+performed on them are poorly documented, human collaborators may overlook
+unintended changes or rely on artifacts whose validation they cannot
+verify. The problem is especially apparent when work resumes in a new
+session. Without a durable record, both humans and AI assistants may
+struggle to reconstruct earlier changes, repeat checks, or identify
+unresolved issues. In this study, we propose Git-backed Change Ledger (GbCL),
+a lightweight protocol for preserving project context and enabling
+participants to trace and reconstruct recorded changes in Git. At each
+completed checkpoint, a structured entry is appended to a project ledger
+and committed alongside the associated file changes. This linkage connects
+the semantic description of a change with its version-controlled
+representation. We describe the protocol, its design requirements, and its
+operational conventions, and provide a publicly
+available reference template. The protocol is applied to the development
+of this research project itself, providing a documented demonstration of
+its use. Finally, we propose methods for evaluating the protocol in a
+follow-up study.
+\end{abstract}
+
 \section{Introduction}
 
 \section{Background and Related Work}
