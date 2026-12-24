@@ -356,6 +356,30 @@
       "limitations": [
         "The section describes adoption and possible extensions. It reports no new deployment or evaluation results."
       ]
+    },
+    {
+      "id": "2026-12-24-propose-evaluation-methods",
+      "change_uid": "1798104192",
+      "date": "2026-12-24",
+      "actor": "OpenAI Codex",
+      "message": "Propose evaluation methods for GbCL",
+      "activity": "Defined the manuscript's evaluation scope and drafted the proposed evaluation section.",
+      "reviewed": [
+        "The manuscript design requirements, the research plan's evaluation outline, the pending manuscript changes, the compiled PDF text, and the LaTeX log",
+        "The user's direction to conduct the experiments and collect practical usage data in a follow-up study"
+      ],
+      "changes": [
+        "Moved the evaluation discussion from Section 3.8 into Section 6.",
+        "Proposed assessments for all eleven design requirements, grouped by the extent of automation, and explained the need for both controlled fixtures and evidence from real projects.",
+        "Outlined how the follow-up study would retain evidence, report outcomes by requirement, and provide access to shareable materials."
+      ],
+      "validation": [
+        "Built the ten-page PDF and verified the Section 6 headings in the extracted text and one proposal for each of DR1 through DR11 in the source.",
+        "Checked the LaTeX log, which retains the existing non-fatal amsmath vec warning, and confirmed that the PDF is ignored."
+      ],
+      "limitations": [
+        "Section 6 is an evaluation proposal. Experiments, measurements, and collection of practical usage history are reserved for follow-up work."
+      ]
     }
   ]
 }

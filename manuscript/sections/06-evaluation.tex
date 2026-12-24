@@ -1,0 +1,102 @@
+\section{Proposed Evaluation}
+\label{sec:evaluation}
+
+This article describes GbCL and proposes methods for evaluating it against
+the design requirements in Section~\ref{sec:design-requirements}. A
+follow-up study will run the experiments, collect data, and report the
+results. Controlled experiments with synthetic repositories can test
+specific protocol behaviors under known conditions. The evaluation also
+requires collecting records of GbCL use in real projects and observing
+how participants apply it in practice. This evidence can show how the
+workflow fits into everyday work, where it adds effort, and under what
+conditions participants depart from the prescribed procedure.
+
+The proposals below are ordered by the extent to which assessment can be
+automated. Each requirement is grouped by the kind of evidence needed to
+assess it.
+
+\subsection{Fully Automated Structural Checks}
+
+The first group uses synthetic Git histories with known valid and invalid
+checkpoints. Each fixture would specify the history to inspect and the
+expected outcome. A script would perform the following checks:
+
+\begin{itemize}
+\item \textbf{DR2 (Change identification).} Parse the change UIDs and check
+for reuse within the declared history scope. Include fixtures with unique,
+missing, and duplicate UIDs.
+\item \textbf{DR3 (Artifact traceability).} Match ledger records to commit
+subjects using the project ID, change UID, and exact message. Verify that
+the corresponding commit contains the new ledger record and the tracked
+changes specified by the fixture. Include missing and ambiguous links.
+\item \textbf{DR5 (Machine readability).} Parse the JSON ledger and commit
+subjects. Test that a parser can recover the required fields and linkage
+values, accept project-specific fields, and flag malformed inputs.
+\item \textbf{DR7 (Append-only recording).} Compare the records in successive
+ledger versions. Check that a checkpoint appends one record and preserves
+earlier entries. Include cases with altered or deleted records.
+\end{itemize}
+
+These checks establish structural properties of the declared Git history.
+Assessing the accuracy of the recorded explanation or the correctness of
+the artifact requires additional evidence.
+
+\subsection{Automated Checks with Contextual Review}
+
+The second group combines reproducible repository checks with review of
+the circumstances in which a task was carried out.
+
+\begin{itemize}
+\item \textbf{DR4 (Historical reconstruction).} Select checkpoints and
+recover the tracked state before and after each change. Compare the
+recovered files with reference snapshots and document any missing history
+or external dependencies that limit reconstruction.
+\item \textbf{DR8 (Platform independence).} Repeat the same task across
+selected tools or environments. Check whether each produces readable ledger
+records and valid commit links, and document any environment-specific
+setup or adaptations.
+\item \textbf{DR9 (Scoped changes).} Use cases with known same-activity,
+external, or unresolved edits. Compare decisions to proceed or pause
+against the configured policy, and inspect the scope of any resulting
+commit. A fresh-session case could use equivalent pending edits with
+and without a handoff identifying their relationship to the activity.
+\item \textbf{DR11 (Explicit validation).} Compare the ledger's account of
+checks, outcomes, and limitations with available execution logs or saved
+outputs. Where possible, rerun the checks. Record which statements can
+be corroborated and which depend on the recorder's account.
+\end{itemize}
+
+\subsection{Manual Assessment and Real Use Cases}
+
+The final group relies on participant responses, observations of work, and
+evidence from projects using GbCL.
+
+\begin{itemize}
+\item \textbf{DR1 (Persistent project context).} Ask participants in fresh
+sessions to recover the purpose, outcome, and remaining limitations of
+selected activities using the repository. Assess their accounts against
+a reference prepared from the original activity evidence.
+\item \textbf{DR6 (Human readability).} Give independent readers selected
+ledger records and ask them to explain the change, the checks performed,
+and the unresolved issues. Review agreement, interpretation errors, and
+requests for clarification.
+\item \textbf{DR10 (Low adoption cost).} Collect real adoption and
+maintenance cases. Document setup effort, time spent preparing and
+reviewing checkpoints, and interruptions caused by scope or policy
+decisions. Describe the project conditions that affect those costs.
+\end{itemize}
+
+Comparable tasks in ordinary Git, Git with an independent activity log,
+and GbCL could help assess differences in context recovery, readability,
+or effort. Real use cases would show how these properties vary with the
+project and its workflow.
+
+\subsection{Evidence Collection and Reporting}
+
+Before each run, the follow-up study would record the starting Git state,
+task, applicable policy, and assessment criteria. Each run record would
+preserve the observed actions, final Git state, relevant outputs, and
+deviations. Results would be reported by requirement and linked to their
+supporting run records, including failed or inconclusive cases. The
+follow-up study would document which fixtures and run records can be shared
+and how readers can request materials with access restrictions.
