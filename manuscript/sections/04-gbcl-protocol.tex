@@ -16,13 +16,14 @@ reviewed, the outcome, the checks performed, and any remaining limitations.
 A later participant can read the explanation and inspect the changes it
 describes.
 
-The ledger record and the commit are linked through a project identifier, a
-change UID, and a shared short message. The commit contains both the project
-changes and the ledger update, so the explanation and the corresponding
-file changes form one checkpoint in Git history. The change UID supports
-lookup even when Git assigns a different commit hash after a rebase or
-cherry-pick. The ledger is append-only after initialization. A later
-correction creates a new record and commit, preserving the earlier account.
+The ledger record and the commit are linked through a change UID and a shared
+short message within the project ledger identified by its stable project ID.
+The commit contains both the project changes and the ledger update, so the
+explanation and the corresponding file changes form one checkpoint in Git
+history. The change UID supports lookup even when Git assigns a different
+commit hash after a rebase or cherry-pick. The ledger is append-only after
+initialization. A later correction creates a new record and commit, preserving
+the earlier account.
 
 \subsection{From Work in Progress to a Checkpoint}
 

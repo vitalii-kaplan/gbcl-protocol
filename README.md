@@ -7,7 +7,7 @@ For every completed logical change, GbCL creates two complementary records:
 1. A structured entry in `history-log.json` explains the purpose, reviewed material, material changes, findings, validation, and limitations.
 2. A Git commit preserves the authoritative file-level change.
 
-The ledger entry and commit share a project ID, change UID, and short message. This makes the relationship understandable to people and processable by tools without storing a commit hash inside the commit that creates the record.
+The ledger entry and commit share a change UID and short message. The stable project ID remains in ledger metadata. This makes the relationship understandable to people and processable by tools without storing a commit hash inside the commit that creates the record.
 
 ## Why GbCL
 
@@ -30,13 +30,13 @@ GbCL joins these two representations:
 A GbCL commit subject has this form:
 
 ```text
-MESSAGE [PROJECT_ID][CHANGE_UID]
+MESSAGE [CHANGE_UID]
 ```
 
 For example:
 
 ```text
-Update evidence checklist [example-project][1735689600]
+Update evidence checklist [1735689600]
 ```
 
 The corresponding ledger record contains the same UID and message:
@@ -56,7 +56,7 @@ The corresponding ledger record contains the same UID and message:
 
 The ledger update and the files it describes are committed together. Later corrections receive a new UID, record, and commit; prior records are not silently rewritten.
 
-GbCL 1.2 uses this message-first form. Earlier versions put the bracketed identifiers first; those historical commits remain valid and are not rewritten.
+GbCL 1.3 uses this subject form and keeps the project ID in ledger metadata. Version 1.2 also put the message first but included the project ID; earlier versions put both identifiers first. Those historical commits remain valid and are not rewritten.
 
 ## What the protocol provides
 

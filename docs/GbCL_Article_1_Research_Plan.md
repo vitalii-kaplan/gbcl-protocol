@@ -67,13 +67,13 @@ Design science does not require a large observational dataset, regression, or hy
 The current design described in the protocol repository provides the starting point. The following summary reflects the version inspected during the previous discussion; the versioned specification is authoritative.
 
 - A logical change is represented by one ledger record and one corresponding Git commit.
-- The project ID, change UID, and shared short message associate the record and commit.
+- The change UID and shared short message associate the record and commit within the project ledger identified by its stable project ID.
 - The current convention uses whole POSIX seconds for the change UID, with checks against identifier reuse.
-- Starting with GbCL 1.2, the commit subject has the format:
+- Starting with GbCL 1.3, the commit subject has the format:
 
-  `MESSAGE [PROJECT_ID][CHANGE_UID]`
+  `MESSAGE [CHANGE_UID]`
 
-  Versions 1.1 and the implicit 1.0 baseline used `[PROJECT_ID][CHANGE_UID] MESSAGE`; existing history retains the rule active when each checkpoint was created.
+  Version 1.2 used `MESSAGE [PROJECT_ID][CHANGE_UID]`; version 1.1 and the implicit 1.0 baseline used `[PROJECT_ID][CHANGE_UID] MESSAGE`. Existing history retains the rule active when each checkpoint was created.
 
 - The ledger is maintained as an append-only `history-log.json`.
 - The ledger record preserves the activity, reviewed materials, changes, findings, validation actually performed, and limitations.
@@ -139,13 +139,13 @@ $$
 
 The activity has two linked representations: the semantic ledger record $L_i$ and the version-controlled change $G_i$.
 
-Define the association key as:
+Within a project ledger, define the association key as:
 
 $$
-k=(p_i,u_i,m_i).
+k=(u_i,m_i).
 $$
 
-The project ID can be resolved from the applicable ledger metadata and record context, while the UID and message are matched to the commit subject.
+The stable project ID $p_i$ identifies the applicable ledger and project context. The UID and message are matched to the commit subject.
 
 Define a correspondence predicate:
 
@@ -318,7 +318,7 @@ The article should explicitly address:
 - The ledger contains assertions that can be inaccurate or incomplete.
 - A recorded validation result is not an independent attestation that the check occurred.
 - Whole-second POSIX identifiers may collide in concurrent or distributed work. Sequential checks do not resolve cross-branch collisions automatically.
-- A project identifier based on its directory name may require a more explicit namespace for cross-repository interoperability.
+- Stable project identifiers remain local ledger metadata; cross-repository interoperability may require a more explicit namespace.
 - Branches, merges, rebases, and cherry-picks require a defined scope for interpreting repeated UIDs and associated commits.
 - The one-change–one-commit rule does not capture every intermediate action or unsuccessful attempt.
 - Flexible domain-specific fields improve adoption but may weaken machine interoperability.

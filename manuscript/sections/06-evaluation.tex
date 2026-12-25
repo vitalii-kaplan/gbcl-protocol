@@ -25,7 +25,8 @@ expected outcome. A script would perform the following checks:
 for reuse within the declared history scope. Include fixtures with unique,
 missing, and duplicate UIDs.
 \item \textbf{DR3 (Artifact traceability).} Match ledger records to commit
-subjects using the project ID, change UID, and exact message. Verify that
+subjects using the change UID and exact message within the applicable project
+ledger. Verify that
 the corresponding commit contains the new ledger record and the tracked
 changes specified by the fixture. Include missing and ambiguous links.
 \item \textbf{DR5 (Machine readability).} Parse the JSON ledger and commit

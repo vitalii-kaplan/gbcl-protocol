@@ -54,8 +54,8 @@ evidence.
 This requirement asks whether each completed checkpoint can be distinguished
 within the applicable project and retained history. Natural-language
 descriptions alone may be repeated, changed, or interpreted differently. The
-proposed protocol therefore identifies a checkpoint through the stable project
-identifier, a change UID derived from POSIX time in whole seconds, and a concise
+proposed protocol therefore identifies a checkpoint within its project ledger
+through a change UID derived from POSIX time in whole seconds and a concise
 message. The UID and message are finalized after the scope and outcome have
 become stable and any required commit authorization has been obtained. They are
 stored in the ledger record and repeated in the commit subject.
@@ -82,9 +82,10 @@ the associated record require separate evidence.
 This requirement asks whether a completed ledger record can be associated with
 the Git commit containing the material change that it describes. A narrative
 record provides semantic context, whereas Git preserves the authoritative
-tracked diff. In the proposed protocol, the project ID, change UID, and exact
-short message form the association key, and the new ledger record is committed
-together with the related tracked files.
+tracked diff. In the proposed protocol, the change UID and exact short message
+form the association key within the project ledger identified by its stable
+project ID, and the new ledger record is committed together with the related
+tracked files.
 
 Traceability is important because a ledger that cannot be connected to the
 underlying file change may become an independent account whose scope cannot be

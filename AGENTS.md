@@ -93,7 +93,7 @@ For each completed file-changing activity:
 9. Recheck repository status immediately before staging. If a new external change appears, stop and apply `GbCL-External-Changes.md`.
 10. Stage only explicit related paths, including `history-log.json`.
 11. Inspect the staged diff, staged path list, JSON validity, and whitespace errors.
-12. Commit the ledger record and its described files together with the exact subject `MESSAGE [2026-12-GbCL-protocol][CHANGE_UID]`.
+12. Commit the ledger record and its described files together with the exact subject `MESSAGE [CHANGE_UID]`.
 13. Inspect the resulting commit and report its hash, subject, actual path list, validation, limitations, and any remaining worktree changes.
 
 Do not push, publish, create a release, submit a manuscript, send correspondence, or modify a remote without separate user authorization.
